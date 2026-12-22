@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI TRADING PRO</title>
+<style>
+body {
+  background:#080d0a;
+  color:white;
+  font-family:Arial;
+  padding:18px;
+}
+h1 {
+  color:#00e676;
+  text-align:center;
+}
+.card {
+  background:#16221a;
+  border:1px solid #285039;
+  border-radius:15px;
+  padding:18px;
+  margin:15px 0;
+}
+button {
+  background:#00c853;
+  color:#001b0b;
+  border:0;
+  padding:14px;
+  width:100%;
+  border-radius:9px;
+  margin-top:10px;
+  font-weight:bold;
+}
+input,select {
+  width:100%;
+  padding:12px;
+  box-sizing:border-box;
+  margin-top:10px;
+  background:#26352b;
+  color:white;
+  border-radius:8px;
+}
+.green {color:#00e676}
+</style>
+</head>
+<body>
+
+<h1>AI TRADING PRO</h1>
+<p style="text-align:center">
+ETF & CRYPTO INTELLIGENCE
+</p>
+
+<div class="card">
+<h3>Mein virtuelles Kapital</h3>
+<h2 class="green" id="cash">1.000 €</h2>
+<p>Virtuelles Portfolio</p>
+</div>
+
+<div class="card">
+<h3>Meine Märkte</h3>
+<p>₿ Bitcoin</p>
+<p>Ξ Ethereum</p>
+<p>◎ Solana</p>
+<p> XRP</p>
+<p>MSCI World ETF</p>
+<p>S&P 500 ETF</p>
+</div>
+
+<div class="card">
+<h3>Demo-Trading</h3>
+
+<select id="asset">
+<option>Bitcoin</option>
+<option>Ethereum</option>
+<option>Solana</option>
+<option>XRP</option>
+<option>MSCI World ETF</option>
+<option>S&P 500 ETF</option>
+</select>
+
+<input id="amount" type="number"
+placeholder="Betrag in Euro">
+
+<button onclick="buy()">KAUFEN (DEMO)</button>
+
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>KI-Marktassistent</h3>
+<p id="analysis">
+Bereit für deine Marktanalyse.
+</p>
+<button onclick="analyze()">
+MARKT ANALYSIEREN
+</button>
+</div>
+
+<div class="card">
+<h3>Revolut-Anbindung</h3>
+<p>
+Noch nicht verbunden.
+Echte Handelsaufträge sind deaktiviert.
+</p>
+</div>
+
+<script>
+let cash=1000;
+
+function buy(){
+let amount=Number(
+document.getElementById("amount").value
+);
+
+if(amount<=0 || amount>cash){
+document.getElementById("message").innerText=
+"Ungültiger Betrag.";
+return;
+}
+
+cash-=amount;
+
+document.getElementById("cash").innerText=
+cash.toFixed(2)+" €";
+
+document.getElementById("message").innerText=
+"Demo-Kauf erfolgreich!";
+}
+
+function analyze(){
+document.getElementById("analysis").innerText=
+"Analysiere Markttrends, Risiken und Nachrichten. "+
+"Für echte KI-Prognosen müssen Live-Daten angebunden werden.";
+}
+</script>
+
+</body>
+</html>
